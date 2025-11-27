@@ -4,7 +4,7 @@ A comprehensive Streamlit dashboard for analyzing and monitoring State Universit
 
 ## 📊 Overview
 
-This interactive dashboard provides detailed insights into infrastructure project performance across 11 Philippine State Universities and Colleges. It applies a complete data pipeline including data cleaning, feature engineering, and KPI calculations to transform raw project data into actionable insights for project monitoring and performance evaluation.
+This interactive dashboard provides detailed insights into infrastructure project performance across 11 Philippine State Universities and Colleges. It applies a complete data pipeline including data cleaning, feature engineering, KPI calculations, and machine learning predictive modeling to transform raw project data into actionable insights for project monitoring and performance evaluation.
 
 ## ✨ Features
 
@@ -38,6 +38,12 @@ This interactive dashboard provides detailed insights into infrastructure projec
 - Top performers (budget savings and fastest completions)
 - Delayed projects with reasons and catch-up plans
 - Budget variance analysis
+
+#### Machine Learning Predictive Models
+- **Delay Prediction**: Uses trained ML models to predict project delays based on historical data, helping identify at-risk projects early
+- **Duration Prediction**: Forecasts project completion time using regression models trained on past project durations
+- **Bid Award Prediction**: Predicts final bid award amounts to assist in budget planning and procurement decisions
+- **Feature Importance Analysis**: Provides SHAP-based explanations of which features most influence predictions, enabling better decision-making
 
 ### 📋 Data Pipeline Applied
 
@@ -92,13 +98,17 @@ The dashboard implements a comprehensive data processing pipeline:
    - Ensure `INFRA_SUM.csv` is in the same directory as `SUC.py`
    - The CSV should contain the infrastructure project data
 
-5. **Run the dashboard**
+5. **Place model files (for ML features)**
+   - Ensure the 8 `.pkl` model files are in the same directory as `SUC.py`
+   - Alternatively, update the code to load from GitHub raw URLs for remote access
+
+6. **Run the dashboard**
    ```bash
    streamlit run SUC.py
    ```
 
-6. **Access the dashboard**
-   - Open your browser to `http://localhost:8501`
+7. **Access the dashboard**
+   - Open your browser to `https://r6-sucinfraprojdashboard-rfngm9snghkvegx7bbkdiy.streamlit.app`
 
 ## 📁 Data Requirements
 
@@ -127,6 +137,23 @@ The dashboard expects a CSV file with the following key columns:
 - Dates may be in Excel serial format or standard date formats
 - Status values need standardization
 - Missing values are handled gracefully
+
+### Machine Learning Model Files
+
+The dashboard includes predictive models that require the following `.pkl` files to be present (can be loaded locally or from GitHub URLs):
+
+| File | Description |
+|------|-------------|
+| `delay_model_metadata.pkl` | Metadata for delay prediction model (accuracy, F1-score, etc.) |
+| `best_delay_prediction_model.pkl` | Trained model for predicting project delays |
+| `label_encoders.pkl` | Encoders for categorical variables (SUC NAME, P/A/Ps, etc.) |
+| `duration_model_metadata.pkl` | Metadata for duration prediction model (MAE, RMSE, R²) |
+| `best_duration_prediction_model.pkl` | Trained model for predicting project duration |
+| `bid_model_metadata.pkl` | Metadata for bid award prediction model (MAE, RMSE, R²) |
+| `best_bid_award_prediction_model.pkl` | Trained model for predicting bid award amounts |
+| `shap_analysis_results.pkl` | SHAP analysis data for feature importance |
+
+**Note**: Models are trained on historical data (70% train, 30% test split) and can be loaded from GitHub raw URLs for deployment.
 
 ## 🌐 Deployment
 
@@ -187,6 +214,15 @@ suc-infrastructure-dashboard/
 ├── requirements.txt          # Python dependencies
 ├── README.md                 # Project documentation
 ├── INFRA_SUM.csv            # Infrastructure project data (not included)
+│
+├── delay_model_metadata.pkl              # Delay prediction model metadata
+├── best_delay_prediction_model.pkl       # Trained delay prediction model
+├── label_encoders.pkl                    # Categorical variable encoders
+├── duration_model_metadata.pkl           # Duration prediction model metadata
+├── best_duration_prediction_model.pkl    # Trained duration prediction model
+├── bid_model_metadata.pkl                # Bid award prediction model metadata
+├── best_bid_award_prediction_model.pkl   # Trained bid award prediction model
+├── shap_analysis_results.pkl             # SHAP feature importance analysis
 │
 ├── .gitignore               # Git ignore file
 └── .streamlit/
